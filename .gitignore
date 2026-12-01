@@ -1,0 +1,23 @@
+# Env / secrets
+.env
+.env.local
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+media/
+staticfiles/
+
+# Node
+node_modules/
+dist/
+*.log
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,69 @@
+{% extends "resumes/pdf/_base.html" %}
+{% comment %}
+Modern Split: name band + two columns (narrow sidebar for contact/skills/education,
+wide main column for summary/experience/projects). Indigo accent.
+{% endcomment %}
+{% block css %}
+  :root { --accent: #4338CA; }
+  body { font-family: "Lato", "Inter", "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif; }
+
+  header { padding-bottom: 9pt; margin-bottom: 9pt; border-bottom: 2pt solid var(--accent); }
+  h1 { font-size: 22pt; font-weight: 800; letter-spacing: -.015em; line-height: 1.05; }
+  .headline { font-size: 10.5pt; color: var(--accent); font-weight: 600; margin-top: 3pt; }
+
+  /* Table layout (not flex/grid): WeasyPrint fragments table cells cleanly across pages. */
+  .layout { display: table; width: 100%; table-layout: fixed; }
+  aside { display: table-cell; width: 31%; vertical-align: top; padding-right: 14pt; }
+  main { display: table-cell; vertical-align: top; }
+
+  h2 {
+    font-size: 8.5pt; font-weight: 800; text-transform: uppercase; letter-spacing: .14em;
+    color: var(--accent); margin-bottom: 1pt;
+  }
+  .sec { margin-top: 11pt; }
+  .sec:first-child { margin-top: 0; }
+
+  aside { font-size: 9pt; }
+  aside .contact-list { list-style: none; }
+  aside .contact-list li { margin-top: 2.5pt; word-break: break-all; }
+  aside .contact-list .k { display: block; font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: #94A3B8; }
+  aside .skill-list { list-style: none; margin-top: 3pt; }
+  aside .skill-list li {
+    display: inline-block; margin: 0 3pt 3pt 0; padding: 1pt 5pt;
+    background: #EEF2FF; color: #3730A3; border-radius: 3pt; font-size: 8.5pt;
+  }
+  aside .entry-head { display: block; }
+  aside .entry-date { display: block; }
+
+  main .summary { margin-top: 3pt; }
+{% endblock %}
+
+{% block body %}
+<header>
+  <h1>{{ resume.full_name|default:resume.title }}</h1>
+  {% if resume.headline %}<div class="headline">{{ resume.headline }}</div>{% endif %}
+</header>
+<div class="layout">
+  <aside>
+    {% if contact or links %}
+    <section class="sec">
+      <h2>Contact</h2>
+      <ul class="contact-list">
+        {% if resume.email %}<li><span class="k">Email</span>{{ resume.email }}</li>{% endif %}
+        {% if resume.phone %}<li><span class="k">Phone</span>{{ resume.phone }}</li>{% endif %}
+        {% if resume.location %}<li><span class="k">Location</span>{{ resume.location }}</li>{% endif %}
+        {% for l in links %}<li><span class="k">{{ l.label|default:"Link" }}</span><a href="{{ l.url }}">{{ l.url }}</a></li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% include "resumes/pdf/_sections.html" with part="skills_list" %}
+    {% include "resumes/pdf/_sections.html" with part="education" %}
+    {% include "resumes/pdf/_sections.html" with part="certifications" %}
+  </aside>
+  <main>
+    {% include "resumes/pdf/_sections.html" with part="summary" %}
+    {% include "resumes/pdf/_sections.html" with part="experience" %}
+    {% include "resumes/pdf/_sections.html" with part="projects" %}
+  </main>
+</div>
+{% endblock %}

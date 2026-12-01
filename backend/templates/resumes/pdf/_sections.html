@@ -1,0 +1,78 @@
+{% comment %}
+Shared section partials. Usage: {% include "resumes/pdf/_sections.html" with part="experience" %}
+{% endcomment %}
+{% if part == "summary" and resume.summary %}
+<section class="sec sec-summary">
+  <h2>Summary</h2>
+  <p class="summary">{{ resume.summary|linebreaksbr }}</p>
+</section>
+
+{% elif part == "experience" and experience %}
+<section class="sec">
+  <h2>Experience</h2>
+  {% for job in experience %}
+  <div class="entry">
+    <div class="entry-head">
+      <div><span class="entry-title">{{ job.title }}</span>{% if job.company %}<span class="entry-sub"> · {{ job.company }}</span>{% endif %}{% if job.location %}<span class="muted"> · {{ job.location }}</span>{% endif %}</div>
+      <div class="entry-date">{{ job.date_range }}</div>
+    </div>
+    {% if job.bullets %}<ul class="bullets">{% for b in job.bullets %}{% if b %}<li>{{ b }}</li>{% endif %}{% endfor %}</ul>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+
+{% elif part == "projects" and projects %}
+<section class="sec">
+  <h2>Projects</h2>
+  {% for p in projects %}
+  <div class="entry">
+    <div class="entry-head">
+      <div><span class="entry-title">{{ p.name }}</span>{% if p.url %}<span class="muted"> · {{ p.url }}</span>{% endif %}</div>
+    </div>
+    {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+    {% if p.bullets %}<ul class="bullets">{% for b in p.bullets %}{% if b %}<li>{{ b }}</li>{% endif %}{% endfor %}</ul>{% endif %}
+    {% if p.technologies %}<p class="tech">{% for t in p.technologies %}{{ t }}{% if not forloop.last %}&nbsp;· {% endif %}{% endfor %}</p>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+
+{% elif part == "education" and education %}
+<section class="sec">
+  <h2>Education</h2>
+  {% for e in education %}
+  <div class="entry">
+    <div class="entry-head">
+      <div><span class="entry-title">{{ e.institution }}</span></div>
+      <div class="entry-date">{{ e.date_range }}</div>
+    </div>
+    <div class="entry-sub">{{ e.degree }}{% if e.field %}, {{ e.field }}{% endif %}{% if e.grade %} · {{ e.grade }}{% endif %}</div>
+    {% if e.details %}<p class="muted">{{ e.details }}</p>{% endif %}
+  </div>
+  {% endfor %}
+</section>
+
+{% elif part == "skills" and skills %}
+<section class="sec">
+  <h2>Skills</h2>
+  <p class="skills">{% for s in skills %}{{ s }}{% if not forloop.last %}&nbsp;· {% endif %}{% endfor %}</p>
+</section>
+
+{% elif part == "skills_list" and skills %}
+<section class="sec">
+  <h2>Skills</h2>
+  <ul class="skill-list">{% for s in skills %}<li>{{ s }}</li>{% endfor %}</ul>
+</section>
+
+{% elif part == "certifications" and certifications %}
+<section class="sec">
+  <h2>Certifications</h2>
+  {% for c in certifications %}
+  <div class="entry cert">
+    <div class="entry-head">
+      <div><span class="entry-title">{{ c.name }}</span>{% if c.issuer %}<span class="entry-sub"> · {{ c.issuer }}</span>{% endif %}</div>
+      {% if c.date_display %}<div class="entry-date">{{ c.date_display }}</div>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}

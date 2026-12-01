@@ -1,0 +1,37 @@
+{% extends "resumes/pdf/_base.html" %}
+{% comment %}
+ATS Clean: single column, no tables/columns/icons, standard headings, real text
+everywhere — the safest layout for applicant tracking system parsers.
+{% endcomment %}
+{% block css %}
+  header { text-align: center; padding-bottom: 6pt; }
+  h1 { font-size: 20pt; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
+  .headline { font-size: 10.5pt; color: #334155; margin-top: 2pt; }
+  .contact { margin-top: 4pt; color: #475569; font-size: 9pt; }
+  .contact span + span::before { content: "  |  "; color: #CBD5E1; white-space: pre; }
+
+  .sec { margin-top: 10pt; }
+  h2 {
+    font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: .12em;
+    color: #0F172A; padding-bottom: 2.5pt; border-bottom: .75pt solid #0F172A; margin-bottom: 1pt;
+  }
+  .summary { margin-top: 4pt; }
+  .skills { margin-top: 4pt; }
+{% endblock %}
+
+{% block body %}
+<header>
+  <h1>{{ resume.full_name|default:resume.title }}</h1>
+  {% if resume.headline %}<div class="headline">{{ resume.headline }}</div>{% endif %}
+  <div class="contact">
+    {% for c in contact %}<span>{{ c }}</span>{% endfor %}
+    {% for l in links %}<span><a href="{{ l.url }}">{{ l.label|default:l.url }}</a></span>{% endfor %}
+  </div>
+</header>
+{% include "resumes/pdf/_sections.html" with part="summary" %}
+{% include "resumes/pdf/_sections.html" with part="experience" %}
+{% include "resumes/pdf/_sections.html" with part="projects" %}
+{% include "resumes/pdf/_sections.html" with part="skills" %}
+{% include "resumes/pdf/_sections.html" with part="education" %}
+{% include "resumes/pdf/_sections.html" with part="certifications" %}
+{% endblock %}

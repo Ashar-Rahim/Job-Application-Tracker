@@ -1,0 +1,49 @@
+{% extends "resumes/pdf/_base.html" %}
+{% comment %}
+Executive: classic serif, generous whitespace, small-caps rule headings —
+reads well in print for senior/leadership roles.
+{% endcomment %}
+{% block css %}
+  @page { margin: 18mm 19mm; }
+  html { font-size: 10.25pt; }
+  body {
+    font-family: Georgia, "Charter", "Bitstream Charter", "Liberation Serif", "C059", "DejaVu Serif", serif;
+    line-height: 1.45;
+    color: #111827;
+  }
+  header { text-align: center; }
+  h1 { font-size: 23pt; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; }
+  .headline { font-style: italic; color: #374151; margin-top: 3pt; font-size: 11pt; }
+  .contact { margin-top: 5pt; font-size: 9pt; color: #4B5563; letter-spacing: .02em; }
+  .contact span + span::before { content: "  ·  "; white-space: pre; }
+  header::after { content: ""; display: block; margin: 9pt auto 0; width: 100%; border-bottom: .5pt solid #111827; }
+
+  .sec { margin-top: 12pt; }
+  h2 {
+    font-size: 10.5pt; font-weight: 400; font-variant: small-caps; text-transform: lowercase;
+    letter-spacing: .14em; color: #111827; text-align: center; margin-bottom: 2pt;
+  }
+  .summary { text-align: justify; margin-top: 3pt; }
+  .entry-title { font-weight: 700; }
+  .entry-sub { font-style: italic; color: #374151; }
+  .skills { text-align: center; margin-top: 3pt; }
+{% endblock %}
+
+{% block preview_margin %}18mm 19mm{% endblock %}
+
+{% block body %}
+<header>
+  <h1>{{ resume.full_name|default:resume.title }}</h1>
+  {% if resume.headline %}<div class="headline">{{ resume.headline }}</div>{% endif %}
+  <div class="contact">
+    {% for c in contact %}<span>{{ c }}</span>{% endfor %}
+    {% for l in links %}<span><a href="{{ l.url }}">{{ l.label|default:l.url }}</a></span>{% endfor %}
+  </div>
+</header>
+{% include "resumes/pdf/_sections.html" with part="summary" %}
+{% include "resumes/pdf/_sections.html" with part="experience" %}
+{% include "resumes/pdf/_sections.html" with part="education" %}
+{% include "resumes/pdf/_sections.html" with part="projects" %}
+{% include "resumes/pdf/_sections.html" with part="certifications" %}
+{% include "resumes/pdf/_sections.html" with part="skills" %}
+{% endblock %}

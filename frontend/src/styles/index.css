@@ -1,0 +1,135 @@
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens
+   Editorial SaaS: soft slate canvas, white cards, 1px hairlines, deep ink.
+   Every token below becomes a Tailwind utility (bg-canvas, border-line, text-ink-muted, …).
+   ========================================================================== */
+@theme {
+  /* Typography */
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+
+  /* Surfaces */
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+
+  /* Hairlines */
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+
+  /* Ink */
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-ink-subtle: #64748b;
+  --color-ink-faint: #94a3b8;
+
+  /* Brand — deep indigo */
+  --color-primary: #4338ca;
+  --color-primary-hover: #3730a3;
+  --color-primary-soft: #eef2ff;
+  --color-primary-ring: #c7d2fe;
+
+  /* Feedback */
+  --color-danger: #be123c;
+  --color-danger-soft: #fff1f2;
+  --color-success: #047857;
+  --color-success-soft: #ecfdf5;
+
+  /* Status palette — fg / bg / ring / dot per pipeline stage */
+  --color-status-saved-fg: #334155;
+  --color-status-saved-bg: #f1f5f9;
+  --color-status-saved-ring: #cbd5e1;
+  --color-status-saved-dot: #64748b;
+
+  --color-status-applied-fg: #1d4ed8;
+  --color-status-applied-bg: #eff6ff;
+  --color-status-applied-ring: #bfdbfe;
+  --color-status-applied-dot: #3b82f6;
+
+  --color-status-interview-fg: #92400e;
+  --color-status-interview-bg: #fffbeb;
+  --color-status-interview-ring: #fde68a;
+  --color-status-interview-dot: #f59e0b;
+
+  --color-status-offer-fg: #047857;
+  --color-status-offer-bg: #ecfdf5;
+  --color-status-offer-ring: #a7f3d0;
+  --color-status-offer-dot: #10b981;
+
+  --color-status-rejected-fg: #be123c;
+  --color-status-rejected-bg: #fff1f2;
+  --color-status-rejected-ring: #fecdd3;
+  --color-status-rejected-dot: #f43f5e;
+
+  /* Radii & elevation — restrained */
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --shadow-overlay: 0 12px 32px -8px rgb(15 23 42 / 0.18), 0 2px 6px -2px rgb(15 23 42 / 0.08);
+
+  /* Layout */
+  --spacing-sidebar: 15rem;
+  --container-page: 72rem;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas font-sans text-[0.9375rem] leading-6 text-ink;
+    /* Inter: disambiguated 1/l/I, straight-sided 6/9 for scannable numbers. */
+    font-feature-settings: "cv11", "ss01";
+  }
+  ::selection {
+    @apply bg-primary-soft text-ink;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+  h1, h2, h3 {
+    @apply tracking-tight text-ink;
+  }
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+/* Counts, salaries, scores, dates: fixed-width digits so columns align. */
+@utility num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum", "lnum", "cv11", "ss01";
+}
+
+@utility hairline {
+  border-width: 1px;
+  border-color: var(--color-line);
+}
+
+/* Replaces the native <select> arrow with a consistent slate chevron. */
+@utility select-chevron {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2364748b'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.625rem center;
+  background-size: 1rem 1rem;
+}
+
+/* Small uppercase label used above stats and in table headers. */
+@utility eyebrow {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-subtle);
+}
